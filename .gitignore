@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+recordings/*.mp4
+screenshots/*.png
+!recordings/.gitkeep
+!screenshots/.gitkeep
+.DS_Store
