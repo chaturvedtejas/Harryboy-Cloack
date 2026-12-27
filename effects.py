@@ -1,6 +1,6 @@
 """
 Magical visual effects — lightweight for real-time FPS.
-Ripple/bloom are optional and throttled by FX_EVERY_N_FRAMES.
+Ripple is optional and throttled by FX_EVERY_N_FRAMES.
 """
 
 from __future__ import annotations

@@ -14,7 +14,7 @@ Runs **fully offline** with OpenCV + NumPy — no API keys, no cloud services.
 1. Capture a clean background while you leave the frame.  
 2. Detect a bright **red** cloak with HSV color segmentation.  
 3. Replace cloak pixels with the stored background so that area looks invisible.  
-4. Layer magical glow, sparkles, bloom, ripple, and dust for a cinematic feel.  
+4. Layer magical glow, sparkles, ripple, and dust for a cinematic feel.  
 5. Control everything with simple keyboard shortcuts.
 
 ---
@@ -25,7 +25,7 @@ Runs **fully offline** with OpenCV + NumPy — no API keys, no cloud services.
 - **5→1 countdown** background capture (averaged frames)
 - Dual-range **HSV red** cloak mask + morphology cleanup
 - Soft-edge **invisibility blend**
-- Magical FX: purple glow edges, cyan sparkles, bloom, ripple, floating dust, fade-in
+- Magical FX: purple glow edges, cyan sparkles, ripple, floating dust, fade-in
 - **Glassmorphism** UI (title bar, status panel, shortcut bar)
 - Spell overlay: **Invisibilis**
 - Optional **magic wand cursor** (MediaPipe Hands — index fingertip)
@@ -96,7 +96,7 @@ Webcam → Flip → HSV red mask → Blur + Open/Close → Soft blend with backg
 1. **Background** — leave the scene; many frames are averaged into one clean plate.  
 2. **Mask** — bright red pixels become the “cloak” region.  
 3. **Invisible** — cloak pixels are replaced by the stored background.  
-4. **Magic** — glow, particles, bloom, ripple, and dust decorate the result.
+4. **Magic** — glow, particles, ripple, and dust decorate the result.
 
 ---
 
@@ -107,7 +107,7 @@ Webcam → Flip → HSV red mask → Blur + Open/Close → Soft blend with backg
 | `SPACE` | Re-capture background |
 | `B` | Cloak color: red → black → both |
 | `P` | Mode: powerful → quality → balanced → fast |
-| `M` | Toggle magic glow / sparkles / bloom |
+| `M` | Toggle magic glow / sparkles |
 | `C` | Toggle Original \| Mask \| Invisible debug view |
 | `R` | Toggle ripple effect |
 | `S` | Save screenshot to `screenshots/` |
@@ -122,14 +122,11 @@ Webcam → Flip → HSV red mask → Blur + Open/Close → Soft blend with backg
 Harryboy-Cloack/
 ├── main.py            # Entry point: loop, hotkeys, composition
 ├── cloak.py           # Background capture, mask, invisibility blend
-├── effects.py         # Glow, particles, bloom, ripple, dust, fade
+├── effects.py         # Glow, particles, ripple, dust, fade
 ├── utils.py           # FPS, UI, spell, wand, screenshot, recorder
 ├── config.py          # Resolution, HSV ranges, toggles, paths
 ├── requirements.txt
 ├── README.md
-├── assets/
-│   ├── sounds/
-│   └── icons/
 ├── screenshots/       # Saved with S
 └── recordings/        # Saved with V (created on first record)
 ```
