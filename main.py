@@ -2,7 +2,7 @@
 Harry Potter Invisibility Cloak AI — main entry point.
 
 Supports RED and BLACK cloaks.
-Press B to cycle color mode: both → red → black
+Press B to cycle color mode: red → black → both
 Press C for debug masks
 Press P to cycle performance modes
 """
@@ -37,11 +37,12 @@ from utils import (
 )
 
 _MODE_CYCLE = ("powerful", "quality", "balanced", "fast")
-_COLOR_CYCLE = ("both", "red", "black")
+_COLOR_CYCLE = ("red", "black", "both")
 
 
 def open_camera(index: int = config.CAMERA_INDEX) -> cv2.VideoCapture:
-    cap = cv2.VideoCapture(index, cv2.CAP_DSHOW)
+    # DirectShow opens faster, but only exists on Windows.
+    cap = cv2.VideoCapture(index, cv2.CAP_DSHOW) if sys.platform == "win32" else cv2.VideoCapture(index)
     if not cap.isOpened():
         cap = cv2.VideoCapture(index)
 
@@ -245,7 +246,7 @@ def run() -> None:
             toast = f"Saved {path.name}"
             toast_until = time.perf_counter() + 2.0
         elif key in (ord("v"), ord("V")):
-            msg = recorder.toggle(display)
+            msg = recorder.toggle(display, fps_counter.fps or config.RECORD_FPS)
             toast, toast_until = msg, time.perf_counter() + 2.5
 
     if recorder.active:

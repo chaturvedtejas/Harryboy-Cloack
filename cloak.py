@@ -6,9 +6,9 @@ Powerful mode: CLAHE + dual red passes + Lab black + full-res + temporal smooth.
 
 from __future__ import annotations
 
+import time
 from collections import deque
 from dataclasses import dataclass
-import time
 
 import cv2
 import numpy as np

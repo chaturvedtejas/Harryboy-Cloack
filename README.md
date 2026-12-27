@@ -3,6 +3,10 @@
 Real-time **Harry Potter–style invisibility cloak** using your laptop webcam.  
 Runs **fully offline** with OpenCV + NumPy — no API keys, no cloud services.
 
+![Red cloth, the mask, and the result](docs/how-it-works.png)
+
+*A drawn test scene: the red cloth, the area the app finds, and the result.*
+
 ---
 
 ## Project overview
@@ -34,7 +38,7 @@ Runs **fully offline** with OpenCV + NumPy — no API keys, no cloud services.
 
 ## Requirements
 
-- Python **3.12+**
+- Python **3.10+**
 - Webcam
 - Windows / macOS / Linux
 
@@ -43,7 +47,8 @@ Runs **fully offline** with OpenCV + NumPy — no API keys, no cloud services.
 ## Installation
 
 ```powershell
-cd HarryPotterCloak
+git clone https://github.com/chaturvedtejas/Harryboy-Cloack.git
+cd Harryboy-Cloack
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -53,20 +58,17 @@ pip install -r requirements.txt
 **macOS / Linux:**
 
 ```bash
-cd HarryPotterCloak
+git clone https://github.com/chaturvedtejas/Harryboy-Cloack.git
+cd Harryboy-Cloack
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### VS Code
+Then start it:
 
-1. Open the `HarryPotterCloak` folder.  
-2. `Ctrl+Shift+P` → **Python: Select Interpreter** → `.venv`.  
-3. Run `main.py` with **F5** or:
-
-```powershell
+```bash
 python main.py
 ```
 
@@ -103,6 +105,8 @@ Webcam → Flip → HSV red mask → Blur + Open/Close → Soft blend with backg
 | Key | Action |
 |-----|--------|
 | `SPACE` | Re-capture background |
+| `B` | Cloak color: red → black → both |
+| `P` | Mode: powerful → quality → balanced → fast |
 | `M` | Toggle magic glow / sparkles / bloom |
 | `C` | Toggle Original \| Mask \| Invisible debug view |
 | `R` | Toggle ripple effect |
@@ -115,7 +119,7 @@ Webcam → Flip → HSV red mask → Blur + Open/Close → Soft blend with backg
 ## Project structure
 
 ```
-HarryPotterCloak/
+Harryboy-Cloack/
 ├── main.py            # Entry point: loop, hotkeys, composition
 ├── cloak.py           # Background capture, mask, invisibility blend
 ├── effects.py         # Glow, particles, bloom, ripple, dust, fade
@@ -142,36 +146,38 @@ HarryPotterCloak/
 
 ## Tips for a strong effect
 
+- Keep the color on **red**, the default. Black mode also removes other dark things, such as hair and dark clothes.
 - Use a **bright, solid red** cloth (avoid pink/orange under weird lights).  
 - Capture background with **nobody** in frame and similar lighting.  
 - Stand where you stood during capture; don’t move the camera.  
 - If red isn’t detected well, tweak `RED_LOWER_*` / `RED_UPPER_*` in `config.py`.  
 - For more FPS: set `SOFT_INVISIBILITY_BLEND = False` or lower `PARTICLE_COUNT`.  
-- For less CPU: set `ENABLE_WAND_CURSOR = False` or uninstall MediaPipe.
+- The wand cursor is off. To use it, `pip install "mediapipe<0.10.30"` and set `ENABLE_WAND_CURSOR = True`.
 
 ---
 
 ## Performance techniques used
 
-- Detect cloak on a **half-resolution** frame, then upscale the mask  
-- Reuse morphology kernels and pre-cast HSV arrays  
-- Run connected-component cleanup every **N** frames  
+- Every mode except `powerful` finds the cloak on a smaller picture, then enlarges the mask  
 - Camera `BUFFERSIZE = 1` + MJPG fourcc for smoother USB streaming  
-- Ripple displacement maps computed at 1/4 scale  
-- Prefer OpenCV / NumPy vector ops — no per-pixel Python loops
+- Uses OpenCV / NumPy operations — no per-pixel Python loops
 
 ---
 
-## Screenshots
+## Tests
 
-Press **S** while running — images land in `screenshots/`.  
-You can also drop demo images into that folder for the repo.
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests use drawn pictures, so they need no camera. They check that a red cloak is found in every mode, that nothing is erased when there is no cloak, and that recordings keep every frame. The live webcam window was not tested.
 
 ---
 
 ## Technologies used
 
-- Python 3.12+  
+- Python  
 - OpenCV (`opencv-python`)  
 - NumPy  
 - MediaPipe Hands *(optional — wand cursor)*

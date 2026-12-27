@@ -1,10 +1,2 @@
-# Harry Potter Invisibility Cloak AI
-# Python 3.12+ | Fully offline — no API keys required
-
-opencv-python>=4.8.0,<5.0.0
-numpy>=1.26.0,<3.0.0
-
-# Optional: hand tracking for magic wand cursor (Feature 2)
-# Install with: pip install mediapipe
-# Or leave commented out if you only want core cloak effects.
-mediapipe>=0.10.9,<0.11.0
+opencv-python>=4.8,<5
+numpy>=1.26,<3

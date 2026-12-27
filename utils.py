@@ -19,7 +19,7 @@ try:
     import mediapipe as mp
 
     _mp_hands = mp.solutions.hands
-except ImportError:
+except (ImportError, AttributeError):  # newer MediaPipe versions no longer have "solutions"
     _mp_hands = None
 
 
@@ -154,16 +154,23 @@ def draw_cinematic_ui(
     cloak = "DETECTED" if cloak_detected else "searching"
     cloak_c = config.COLOR_GREEN if cloak_detected else config.COLOR_CYAN
     y = config.TOP_BAR_HEIGHT + 40
-    draw_text(frame, f"FPS  {fps:.0f}", (24, y), 0.6, config.COLOR_GOLD); y += 28
-    draw_text(frame, f"Frame  {frame_ms:.1f} ms", (24, y), 0.5, config.COLOR_WHITE); y += 26
-    draw_text(frame, f"Camera  {cam}", (24, y), 0.5, cam_c); y += 26
-    draw_text(frame, f"Cloak  {cloak}", (24, y), 0.5, cloak_c); y += 26
-    draw_text(frame, f"Cover  {coverage:.1f}%", (24, y), 0.5, config.COLOR_CYAN); y += 26
-    draw_text(frame, f"Score  {detect_score:.0f}%", (24, y), 0.5, config.COLOR_GOLD); y += 26
+    draw_text(frame, f"FPS  {fps:.0f}", (24, y), 0.6, config.COLOR_GOLD)
+    y += 28
+    draw_text(frame, f"Frame  {frame_ms:.1f} ms", (24, y), 0.5, config.COLOR_WHITE)
+    y += 26
+    draw_text(frame, f"Camera  {cam}", (24, y), 0.5, cam_c)
+    y += 26
+    draw_text(frame, f"Cloak  {cloak}", (24, y), 0.5, cloak_c)
+    y += 26
+    draw_text(frame, f"Cover  {coverage:.1f}%", (24, y), 0.5, config.COLOR_CYAN)
+    y += 26
+    draw_text(frame, f"Score  {detect_score:.0f}%", (24, y), 0.5, config.COLOR_GOLD)
+    y += 26
     draw_text(
         frame, f"Magic  {'ON' if magic_on else 'OFF'}", (24, y), 0.45,
         config.COLOR_PURPLE if magic_on else (140, 140, 140),
-    ); y += 24
+    )
+    y += 24
     draw_text(
         frame, f"Ripple  {'ON' if ripple_on else 'OFF'}", (24, y), 0.45,
         config.COLOR_CYAN if ripple_on else (140, 140, 140),
@@ -213,12 +220,13 @@ class VideoRecorder:
     def __init__(self) -> None:
         self._writer: cv2.VideoWriter | None = None
         self.path: Path | None = None
+        self._size = (0, 0)
 
     @property
     def active(self) -> bool:
         return self._writer is not None
 
-    def toggle(self, frame: np.ndarray) -> str:
+    def toggle(self, frame: np.ndarray, fps: float = config.RECORD_FPS) -> str:
         if self.active:
             self.stop()
             return f"Stopped recording → {self.path}"
@@ -227,7 +235,8 @@ class VideoRecorder:
         self.path = config.RECORDING_DIR / f"cloak_{stamp}.mp4"
         h, w = frame.shape[:2]
         fourcc = cv2.VideoWriter_fourcc(*config.RECORD_FOURCC)
-        self._writer = cv2.VideoWriter(str(self.path), fourcc, config.RECORD_FPS, (w, h))
+        self._writer = cv2.VideoWriter(str(self.path), fourcc, max(5.0, min(fps, 60.0)), (w, h))
+        self._size = (w, h)
         if not self._writer.isOpened():
             self._writer = None
             return "Could not start recorder"
@@ -235,6 +244,9 @@ class VideoRecorder:
 
     def write(self, frame: np.ndarray) -> None:
         if self._writer is not None:
+            # The writer silently drops frames of another size, such as the debug view.
+            if (frame.shape[1], frame.shape[0]) != self._size:
+                frame = cv2.resize(frame, self._size)
             self._writer.write(frame)
 
     def stop(self) -> None:

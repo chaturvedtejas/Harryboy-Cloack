@@ -50,7 +50,8 @@ BACKGROUND_SAMPLE_COUNT = 30
 BACKGROUND_SUCCESS_MS = 1200
 
 # --- Cloak colors ---
-CLOAK_COLOR_MODE = "both"  # both | red | black
+# red | black | both. Black also removes other dark things, such as hair and dark clothes.
+CLOAK_COLOR_MODE = "red"
 
 # --- Red HSV (overridden by presets; powerful = wider) ---
 RED_LOWER_1 = (0, 80, 50)
